@@ -1,7 +1,7 @@
 {
   "name": "@dshworks/dsh-crew",
   "description": "Run Claude Code and Codex as live terminal panes beside dsh: a split view in the web UI, buttons to seat them, and tools that let the dsh agent hand them work and read their screens.",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -64,8 +64,8 @@
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-subprocess": "^0.1.7-alpha.1 || ^0.2.0-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.1.7-alpha.1 || ^0.2.0-rc.1",
+    "@deepseek-ai/dsh-subprocess": "^0.1.7-alpha.1 || ^0.2.0-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.1.7-alpha.1 || ^0.2.0-rc.1 || ^0.3.0-rc.1",
     "@deepseek-ai/schemastery": "^3.18.1",
     "@xterm/headless": "^6.0.0",
     "ws": "^8.21.0"

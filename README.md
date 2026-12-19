@@ -227,7 +227,10 @@ plugin mounts are held to a stricter standard than a read-only one.
   conversation state.
 
 The fence answers "did this come from the dsh UI on this machine". It is
-not authentication, and network reachability remains the webserver's bind
+not authentication. From dsh 0.3, dsh's web server adds its own: both
+routes, like any route that does not opt out, need dsh's sign-in (the
+browser Cookie from the launch URL), and answer 401 without it. Before 0.3
+they answered with no token at all. Network reachability remains the webserver's bind
 policy — if you expose dsh beyond localhost, that is the decision that
 matters. See [SECURITY.md](SECURITY.md).
 
