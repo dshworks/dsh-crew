@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.5
+
+- **Installs on dsh 0.3.** The `dsh-subprocess` and `dsh-tools` peers add
+  `^0.3.0-rc.1`; dsh 0.3.0-rc.4 (npm `latest`) refused 0.2.4 at
+  `dsh plugin add` (#9). No code change: the subprocess service has no
+  source diff between 0.2.2-rc.5 and 0.3.0-rc.4, and the tool registry,
+  web server routes, upgrade routes, the session store's `get` and the
+  `conversation.view` slot keep the shape this plugin uses. Checked on
+  0.3.0-rc.4 with the packed plugin added by `dsh plugin add` to a fresh
+  profile: in the Web UI the Crew tab renders its seat bar, a pane spawned
+  in a live session runs in that session's directory, its WebSocket
+  streams the terminal, and the control route's `peek` reads it back.
+- On dsh 0.3 both routes need dsh's sign-in, because 0.3's web server
+  requires authentication for any route that does not opt out. Before 0.3
+  they answered with no token. The plugin's own fence is unchanged.
+
 ## 0.2.4 — 2026-09-30
 
 - **No more `dsh` seat.** The built-in `dsh` row spawned bare `dsh`, which
