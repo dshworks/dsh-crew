@@ -231,7 +231,7 @@ job 归调用的那个 agent 所有，所以 `job_list`、`job_output` 沿用 ha
 
 ```sh
 pnpm install
-pnpm test                   # 33 个测试，跑在真 PTY、真 socket 和真围栏上
+pnpm test                   # 34 个测试，跑在真 PTY、真 socket 和真围栏上
 CREW_REAL_CLI=1 pnpm test   # 再加 4 个：真的把 claude 和 codex 请进来
 ```
 

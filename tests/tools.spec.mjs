@@ -104,6 +104,11 @@ describe('the crew tools', () => {
     expect([...tools.keys()].sort()).toEqual(['crew_dismiss', 'crew_list', 'crew_peek', 'crew_seat', 'crew_send'])
   })
 
+  it('lets dsh overlap only the tools that just read', () => {
+    const overlapping = [...tools.values()].filter(tool => tool.isConcurrencySafe?.({ pane: 'p1' }) === true)
+    expect(overlapping.map(tool => tool.name).sort()).toEqual(['crew_list', 'crew_peek'])
+  })
+
   it('is silent when configured off', async () => {
     const off = createContext({ sessions: { get: () => ({ header: { cwd: process.cwd() } }) } })
     apply(off.ctx, Config({ agents: [SHELL], tools: false }))

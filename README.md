@@ -259,7 +259,7 @@ matters. See [SECURITY.md](SECURITY.md).
 
 ```sh
 pnpm install
-pnpm test                   # 33 tests, against real PTYs, real sockets, and the real fence
+pnpm test                   # 34 tests, against real PTYs, real sockets, and the real fence
 CREW_REAL_CLI=1 pnpm test   # + 4 more that seat the real claude and codex
 ```
 
