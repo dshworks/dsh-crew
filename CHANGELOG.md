@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **`crew_list` and `crew_peek` no longer wait their turn.** They set
+  `isConcurrencySafe`, so dsh runs them beside other read calls the model makes
+  in the same turn: peeking at three panes takes one step, not three. The tools
+  that type into, open or close a pane still run alone.
+
 ## 0.2.5 — 2026-12-22
 
 - **Installs on dsh 0.3.** The `dsh-subprocess` and `dsh-tools` peers add
