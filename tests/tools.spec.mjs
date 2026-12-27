@@ -34,15 +34,18 @@ function execFor(sessionId) {
 }
 
 /**
- * Run one registered tool the way the tool runtime does, argument validation
- * included.
+ * Run one registered tool the way the tool runtime does, its check of the
+ * returned value included.
  * @param {string} name - the tool name.
  * @param {object} args - its arguments.
  * @param {string} [sessionId] - the calling session.
  * @returns {Promise<object>} the tool's return value.
  */
-function call(name, args, sessionId = SESSION) {
-  return tools.get(name).execute(args, execFor(sessionId))
+async function call(name, args, sessionId = SESSION) {
+  const value = await tools.get(name).execute(args, execFor(sessionId))
+  // dsh refuses a result that JSON would change, such as a key set to undefined.
+  expect(JSON.parse(JSON.stringify(value))).toStrictEqual(value)
+  return value
 }
 
 /**
