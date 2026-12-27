@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **`crew_list` works while a pane is open.** It returned `exitCode: undefined`
+  for a running pane, and dsh refuses a tool result that is not lossless JSON,
+  so the agent got `INVALID_TOOL_OUTPUT` instead of its crew. With no pane open
+  it worked, which hid this. The same check is in dsh 0.1.7, 0.2 and 0.3. The
+  test helper now makes it on every tool result.
+- **Installs on dsh 0.4.** The `dsh-subprocess` and `dsh-tools` peers add
+  `^0.4.0-rc.1`; dsh 0.4.0-rc.1 (npm `latest` since 2026-12-27) refused 0.2.5 at
+  `dsh plugin add`. Checked on 0.4.0-rc.1 with the packed plugin in a fresh
+  profile: the Crew tab shows a live shell pane, its WebSocket streams the
+  terminal, and `deepseek-flash` used all five `crew_*` tools on a shell pane.
+  Claude Code and Codex were not seated.
 - **`crew_list` and `crew_peek` no longer wait their turn.** They set
   `isConcurrencySafe`, so dsh runs them beside other read calls the model makes
   in the same turn: peeking at three panes takes one step, not three. The tools
