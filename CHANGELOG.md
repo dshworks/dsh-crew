@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.6 — 2026-12-28
 
 - **`crew_list` works while a pane is open.** It returned `exitCode: undefined`
   for a running pane, and dsh refuses a tool result that is not lossless JSON,
